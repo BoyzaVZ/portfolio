@@ -1,0 +1,10 @@
+.env
+.env.*
+*.key
+*.pem
+__pycache__/
+*.mp4
+*.mov
+*.wav
+*.mp3
+.DS_Store
