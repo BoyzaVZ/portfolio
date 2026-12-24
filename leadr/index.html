@@ -6,9 +6,9 @@
 <h1>LEADR CW721 — Safrochain mainnet</h1>
 <p>Chain <b>safrochain-1</b>, RPC https://rpc.safrochain.network, denom <b>usaf</b> (1 SAF = 1,000,000 usaf).
 Setiap tombol = 1 transaksi yang <b>kamu approve sendiri di Keplr/Leap</b>. Halaman ini tidak pegang private key, tidak auto-send.</p>
-<p class="warn">Urutan: Connect → Instantiate → Mint → List (1 usaf) → Buy self (exact 2 usaf, proceeds balik ke walletmu, net harga 0, gas saja). Code ID 34 sudah terisi dari deploy burn wallet.</p>
+<p class="warn">Urutan quest: Connect → Mint token 1 (Quest 3) → setelah Quest 3 approved, Update Metadata (Quest 4). Contract hasil instantiate sudah terisi. Jangan Instantiate lagi, jangan List/Buy kecuali diminta.</p>
 <label>Code ID <input id="codeId" value="34"></label>
-<label>Contract address (terisi otomatis setelah instantiate) <input id="contract" placeholder="addr_safro1..."></label>
+<label>Contract address (sudah instantiate, jangan diganti) <input id="contract" value="addr_safro18nad6v80tv5l40kz37mh64hyjgpvmnz5dlrnuymngchxxw8600kqxx02j9"></label>
 <label>Token ID <input id="tokenId" value="1"></label>
 <label>Metadata extension JSON (SVG image_data + 5 traits)
 <textarea id="metadata" rows="8">{
@@ -44,8 +44,9 @@ Setiap tombol = 1 transaksi yang <b>kamu approve sendiri di Keplr/Leap</b>. Hala
 <button id="connect">1. Connect Keplr/Leap (safrochain-1)</button>
 <button id="instantiate">2. Instantiate (owner/minter = walletku, initial_price 1)</button>
 <button id="mint">3. Mint NFT ke walletku (price 1 usaf)</button>
-<button id="list">4. List for sale (price 1 usaf)</button>
-<button id="buy">5. Buy exact 2 usaf (self-buy, 2x)</button>
+<button id="updateMetadata">4. Update Metadata Quest 4 (Evolution Stage Genesis → Guardian)</button>
+<button id="list">Optional List for sale (price 1 usaf)</button>
+<button id="buy">Optional Buy exact 2 usaf (self-buy, 2x)</button>
 <button id="query">Query owner_of / all_nft_info / listing</button>
 <button id="transferBack">Fallback: transfer token ke alamat di bawah</button>
 <label>Transfer recipient <input id="recipient" placeholder="addr_safro1..."></label>
@@ -88,6 +89,14 @@ document.getElementById('mint').onclick=async()=>{try{need();
  const msg={mint:{token_id:token(),owner:address,token_uri:null,extension,price:"1"}};
  const res=await client.execute(address,contract(),msg,{amount:[{denom:"usaf",amount:"37500"}],gas:"600000"},"LEADR mint quest3");
  log("MINTED token",token(),"owner",address,"tx",res.transactionHash);}catch(e){log("ERROR",e.message)}};
+document.getElementById('updateMetadata').onclick=async()=>{try{need();
+ const extension=JSON.parse(document.getElementById('metadata').value);
+ extension.name="Social LEADR #1 - Guardian";
+ extension.description=(extension.description||"")+" Metadata updated for Quest 4: Evolution Stage Genesis -> Guardian.";
+ extension.attributes=(extension.attributes||[]).map(a=>a.trait_type==="Evolution Stage"?{...a,value:"Guardian"}:a);
+ const msg={update_metadata:{token_id:token(),token_uri:null,clear_token_uri:false,extension}};
+ const res=await client.execute(address,contract(),msg,{amount:[{denom:"usaf",amount:"37500"}],gas:"600000"},"LEADR update metadata quest4");
+ log("METADATA UPDATED token",token(),"Evolution Stage Guardian","tx",res.transactionHash);}catch(e){log("ERROR",e.message)}};
 document.getElementById('list').onclick=async()=>{try{need();
  const res=await client.execute(address,contract(),{list_for_sale:{token_id:token(),price:"1"}},{amount:[{denom:"usaf",amount:"14100"}],gas:"225600"},"LEADR list 1");
  log("LISTED price 1 usaf, buy_price 2 usaf, tx",res.transactionHash);}catch(e){log("ERROR",e.message)}};
