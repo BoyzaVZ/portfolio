@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LEADR Safrochain — instantiate / mint / list / buy</title>
+<style>body{font-family:system-ui,sans-serif;max-width:820px;margin:24px auto;padding:0 16px;line-height:1.5}button{display:block;width:100%;padding:12px;margin:8px 0;font-size:16px;cursor:pointer}input,textarea{width:100%;padding:8px;margin:4px 0 12px;box-sizing:border-box}pre{background:#111;color:#0f0;padding:12px;overflow:auto;white-space:pre-wrap}.warn{background:#fff3cd;padding:10px;border:1px solid #e6c200}</style>
+</head><body>
+<h1>LEADR CW721 — Safrochain mainnet</h1>
+<p>Chain <b>safrochain-1</b>, RPC https://rpc.safrochain.network, denom <b>usaf</b> (1 SAF = 1,000,000 usaf).
+Setiap tombol = 1 transaksi yang <b>kamu approve sendiri di Keplr/Leap</b>. Halaman ini tidak pegang private key, tidak auto-send.</p>
+<p class="warn">Urutan: Connect → Instantiate → Mint → List (1 usaf) → Buy self (exact 2 usaf, proceeds balik ke walletmu, net harga 0, gas saja). Code ID 34 sudah terisi dari deploy burn wallet.</p>
+<label>Code ID <input id="codeId" value="34"></label>
+<label>Contract address (terisi otomatis setelah instantiate) <input id="contract" placeholder="addr_safro1..."></label>
+<label>Token ID <input id="tokenId" value="1"></label>
+<label>Metadata extension JSON (SVG image_data + 5 traits)
+<textarea id="metadata" rows="8">{
+  "name": "Social LEADR #1",
+  "description": "The community form of the LEADR guardian: listens first, connects people, and leads by trust. One of three versions \u2014 Social, Political, Economic \u2014 shown in the triptych artwork.",
+  "image": "artwork/leadr-three-versions.svg",
+  "image_data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InRpdGxlIGRlc2MiPgogIDx0aXRsZSBpZD0idGl0bGUiPkxFQURSIOKAlCBUaHJlZSBWZXJzaW9ucyBvZiBMZWFkZXJzaGlwPC90aXRsZT4KICA8ZGVzYyBpZD0iZGVzYyI+T25lIG9yaWdpbmFsIG93bC1mb3ggZ3VhcmRpYW4gc2hvd24gaW4gc29jaWFsLCBwb2xpdGljYWwsIGFuZCBlY29ub21pYyBsZWFkZXJzaGlwIGZvcm1zLjwvZGVzYz4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMGIxMDI2Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMWIxMTQwIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJzb2NpYWwiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMGU3NDkwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTM0ZTRhIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJwb2xpdGljYWwiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMWUzYThhIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTExODI3Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJlY29ub21pYyIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMxNjY1MzQiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM3MTNmMTIiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImhhbG8iIGN4PSI1MCUiIGN5PSI0MiUiIHI9IjU1JSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIuMjAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZmZmZmIiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgICA8IS0tIE9uZSByZXVzYWJsZSBndWFyZGlhbiBjaGFyYWN0ZXI6IG93bC1mb3ggZWFycywgcm91bmQgZmFjZSwgY2xvYWsuIC0tPgogICAgPGcgaWQ9Imd1YXJkaWFuIj4KICAgICAgPHBhdGggZD0iTS00OCAxMTggTC0zNCAzNCBRMCAxMiAzNCAzNCBMNDggMTE4IFEwIDEzNiAtNDggMTE4WiIgZmlsbD0iIzE3MjAzMyIvPgogICAgICA8cGF0aCBkPSJNLTM0IDQyIEwwIDEyMiBMMzQgNDIgTDE4IDM0IEwwIDc2IEwtMTggMzRaIiBmaWxsPSIjZjhmYWZjIiBvcGFjaXR5PSIuOTIiLz4KICAgICAgPHBhdGggZD0iTS01MiAtMzQgTC0zNCAtNzggTC04IC00NloiIGZpbGw9IiNmNTllMGIiLz4KICAgICAgPHBhdGggZD0iTTUyIC0zNCBMMzQgLTc4IEw4IC00NloiIGZpbGw9IiNmNTllMGIiLz4KICAgICAgPHBhdGggZD0iTS00NiAtNDAgTC0zNSAtNjYgTC0xNyAtNDVaIiBmaWxsPSIjN2MyZDEyIi8+CiAgICAgIDxwYXRoIGQ9Ik00NiAtNDAgTDM1IC02NiBMMTcgLTQ1WiIgZmlsbD0iIzdjMmQxMiIvPgogICAgICA8ZWxsaXBzZSBjeD0iMCIgY3k9Ii0xMiIgcng9IjU0IiByeT0iNTAiIGZpbGw9IiNmYmJmMjQiLz4KICAgICAgPHBhdGggZD0iTS01NCAtMTggUS0yOCAtNTggMCAtMzQgUTI4IC01OCA1NCAtMTggUTQ4IDMwIDAgNDIgUS00OCAzMCAtNTQgLTE4WiIgZmlsbD0iI2ZkZTY4YSIvPgogICAgICA8Y2lyY2xlIGN4PSItMjAiIGN5PSItMTYiIHI9IjEzIiBmaWxsPSIjZmZmN2VkIi8+CiAgICAgIDxjaXJjbGUgY3g9IjIwIiBjeT0iLTE2IiByPSIxMyIgZmlsbD0iI2ZmZjdlZCIvPgogICAgICA8Y2lyY2xlIGN4PSItMjAiIGN5PSItMTUiIHI9IjYiIGZpbGw9IiMxMTE4MjciLz4KICAgICAgPGNpcmNsZSBjeD0iMjAiIGN5PSItMTUiIHI9IjYiIGZpbGw9IiMxMTE4MjciLz4KICAgICAgPGNpcmNsZSBjeD0iLTE4IiBjeT0iLTE3IiByPSIyIiBmaWxsPSIjZmZmZmZmIi8+CiAgICAgIDxjaXJjbGUgY3g9IjIyIiBjeT0iLTE3IiByPSIyIiBmaWxsPSIjZmZmZmZmIi8+CiAgICAgIDxwYXRoIGQ9Ik0tOSAyIEw5IDIgTDAgMTZaIiBmaWxsPSIjZWE1ODBjIi8+CiAgICAgIDxwYXRoIGQ9Ik0tMzQgMTggUS0xOCAzMCAwIDI0IFExOCAzMCAzNCAxOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOTI0MDBlIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPC9nPgogIDwvZGVmcz4KCiAgPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIGZpbGw9InVybCgjYmcpIi8+CiAgPGNpcmNsZSBjeD0iNTgiIGN5PSI0MiIgcj0iMiIgZmlsbD0iIzkzYzVmZCIvPjxjaXJjbGUgY3g9IjQ1MiIgY3k9IjM0IiByPSIyLjUiIGZpbGw9IiNmZGU2OGEiLz4KICA8Y2lyY2xlIGN4PSI0ODYiIGN5PSI0NzgiIHI9IjIiIGZpbGw9IiM5M2M1ZmQiLz48Y2lyY2xlIGN4PSIyOCIgY3k9IjQ4MiIgcj0iMiIgZmlsbD0iI2ZkYTRhZiIvPgogIDx0ZXh0IHg9IjI1NiIgeT0iNDIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjMxIiBmb250LXdlaWdodD0iODAwIiBsZXR0ZXItc3BhY2luZz0iNSIgZmlsbD0iI2ZmZmZmZiI+TEVBRFIgw5czPC90ZXh0PgogIDx0ZXh0IHg9IjI1NiIgeT0iNjQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEyLjUiIGxldHRlci1zcGFjaW5nPSIyLjIiIGZpbGw9IiNjYmQ1ZTEiPk9ORSBHVUFSRElBTiDCtyBUSFJFRSBXQVlTIFRPIExFQUQ8L3RleHQ+CgogIDwhLS0gU09DSUFMIC0tPgogIDxnPgogICAgPHJlY3QgeD0iMTYiIHk9IjgwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjM3NiIgcng9IjIwIiBmaWxsPSJ1cmwoI3NvY2lhbCkiIHN0cm9rZT0iIzJkZDRiZiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgICA8ZWxsaXBzZSBjeD0iOTYiIGN5PSIyMzgiIHJ4PSI3NiIgcnk9IjEzMiIgZmlsbD0idXJsKCNoYWxvKSIvPgogICAgPHBhdGggZD0iTTM4IDEzMiBoNDggdjMwIGgtMzAgbC0xMiAxMiB2LTEyIGgtNnoiIGZpbGw9IiNlY2ZlZmYiLz4KICAgIDxjaXJjbGUgY3g9IjUyIiBjeT0iMTQ3IiByPSI0IiBmaWxsPSIjMDg5MWIyIi8+PGNpcmNsZSBjeD0iNjQiIGN5PSIxNDciIHI9IjQiIGZpbGw9IiMwODkxYjIiLz48Y2lyY2xlIGN4PSI3NiIgY3k9IjE0NyIgcj0iNCIgZmlsbD0iIzA4OTFiMiIvPgogICAgPHBhdGggZD0iTTExMiAxMTggaDQwIHYyNSBoLTI0IGwtMTAgMTAgdi0xMCBoLTZ6IiBmaWxsPSIjOTlmNmU0Ii8+CiAgICA8cGF0aCBkPSJNMTMyIDEyNCBjNS03IDE4LTMgMTggNiAwIDgtMTAgMTMtMTggMjAtOC03LTE4LTEyLTE4LTIwIDAtOSAxMy0xMyAxOC02eiIgZmlsbD0iI2UxMWQ0OCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCwtMikgc2NhbGUoLjgyKSB0cmFuc2xhdGUoMjksMjYpIi8+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg5NiwyMzgpIj48dXNlIGhyZWY9IiNndWFyZGlhbiIvPjwvZz4KICAgIDxjaXJjbGUgY3g9Ijk2IiBjeT0iMzE4IiByPSIyMSIgZmlsbD0iIzBmNzY2ZSIgc3Ryb2tlPSIjOTlmNmU0IiBzdHJva2Utd2lkdGg9IjMiLz4KICAgIDxwYXRoIGQ9Ik05NiAzMDQgYzQtNiAxNi0zIDE2IDUgMCA3LTkgMTItMTYgMTgtNy02LTE2LTExLTE2LTE4IDAtOCAxMi0xMSAxNi01eiIgZmlsbD0iI2ZiNzE4NSIvPgogICAgPGNpcmNsZSBjeD0iNDIiIGN5PSIzODIiIHI9IjYiIGZpbGw9IiM1ZWVhZDQiLz48Y2lyY2xlIGN4PSI5NiIgY3k9IjM2OCIgcj0iNyIgZmlsbD0iI2YwZmRmYSIvPjxjaXJjbGUgY3g9IjE1MCIgY3k9IjM4MiIgcj0iNiIgZmlsbD0iIzVlZWFkNCIvPgogICAgPHBhdGggZD0iTTQ4IDM3OSBMODggMzcwIE0xMDQgMzcwIEwxNDQgMzc5IE00OCAzODYgUTk2IDQwNCAxNDQgMzg2IiBzdHJva2U9IiM5OWY2ZTQiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0ibm9uZSIvPgogICAgPHRleHQgeD0iOTYiIHk9IjQyNCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjEiIGZvbnQtd2VpZ2h0PSI4MDAiIGxldHRlci1zcGFjaW5nPSIxLjUiIGZpbGw9IiNmZmZmZmYiPlNPQ0lBTDwvdGV4dD4KICAgIDx0ZXh0IHg9Ijk2IiB5PSI0NDQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjExLjUiIGxldHRlci1zcGFjaW5nPSIxLjYiIGZpbGw9IiM5OWY2ZTQiPkNPTU1VTklUWTwvdGV4dD4KICA8L2c+CgogIDwhLS0gUE9MSVRJQ0FMIC0tPgogIDxnPgogICAgPHJlY3QgeD0iMTc2IiB5PSI4MCIgd2lkdGg9IjE2MCIgaGVpZ2h0PSIzNzYiIHJ4PSIyMCIgZmlsbD0idXJsKCNwb2xpdGljYWwpIiBzdHJva2U9IiNmYWNjMTUiIHN0cm9rZS13aWR0aD0iMiIvPgogICAgPGVsbGlwc2UgY3g9IjI1NiIgY3k9IjIzOCIgcng9Ijc2IiByeT0iMTMyIiBmaWxsPSJ1cmwoI2hhbG8pIi8+CiAgICA8ZyBmaWxsPSIjZTVlN2ViIiBvcGFjaXR5PSIuOSI+CiAgICAgIDxyZWN0IHg9IjE5MCIgeT0iMTI4IiB3aWR0aD0iMTIiIGhlaWdodD0iMTUwIiByeD0iNCIvPjxyZWN0IHg9IjMxMCIgeT0iMTI4IiB3aWR0aD0iMTIiIGhlaWdodD0iMTUwIiByeD0iNCIvPgogICAgICA8cmVjdCB4PSIxODUiIHk9IjExNiIgd2lkdGg9IjIyIiBoZWlnaHQ9IjEwIiByeD0iMyIvPjxyZWN0IHg9IjMwNSIgeT0iMTE2IiB3aWR0aD0iMjIiIGhlaWdodD0iMTAiIHJ4PSIzIi8+CiAgICAgIDxyZWN0IHg9IjE4NSIgeT0iMjc4IiB3aWR0aD0iMjIiIGhlaWdodD0iMTAiIHJ4PSIzIi8+PHJlY3QgeD0iMzA1IiB5PSIyNzgiIHdpZHRoPSIyMiIgaGVpZ2h0PSIxMCIgcng9IjMiLz4KICAgIDwvZz4KICAgIDxwYXRoIGQ9Ik0yMjYgMTIyIGwxMC0yNCAxNCAxOCA2LTI4IDYgMjggMTQtMTggMTAgMjR6IiBmaWxsPSIjZmFjYzE1IiBzdHJva2U9IiNhMTYyMDciIHN0cm9rZS13aWR0aD0iMiIvPgogICAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjU2LDIzOCkiPjx1c2UgaHJlZj0iI2d1YXJkaWFuIi8+PC9nPgogICAgPGNpcmNsZSBjeD0iMjU2IiBjeT0iMzE4IiByPSIyMSIgZmlsbD0iIzE3MjU1NCIgc3Ryb2tlPSIjZmFjYzE1IiBzdHJva2Utd2lkdGg9IjMiLz4KICAgIDxnIHN0cm9rZT0iI2ZkZTY4YSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiPgogICAgICA8cGF0aCBkPSJNMjU2IDMwNCB2MjQgTTI0MiAzMDkgaDI4IE0yNDIgMzA5IGwtNyAxMiBoMTR6IE0yNzAgMzA5IGwtNyAxMiBoMTR6IE0yNDcgMzMyIGgxOCIvPgogICAgPC9nPgogICAgPHBhdGggZD0iTTIwNCAzOTIgcTE4LTI0IDQyLTI4IE0zMDggMzkyIHEtMTgtMjQtNDItMjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzg0Y2MxNiIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDxnIGZpbGw9IiNhM2U2MzUiPgogICAgICA8ZWxsaXBzZSBjeD0iMjEwIiBjeT0iMzgyIiByeD0iMTAiIHJ5PSI1IiB0cmFuc2Zvcm09InJvdGF0ZSgtMzggMjEwIDM4MikiLz4KICAgICAgPGVsbGlwc2UgY3g9IjIyOCIgY3k9IjM2OSIgcng9IjEwIiByeT0iNSIgdHJhbnNmb3JtPSJyb3RhdGUoLTI0IDIyOCAzNjkpIi8+CiAgICAgIDxlbGxpcHNlIGN4PSIzMDIiIGN5PSIzODIiIHJ4PSIxMCIgcnk9IjUiIHRyYW5zZm9ybT0icm90YXRlKDM4IDMwMiAzODIpIi8+CiAgICAgIDxlbGxpcHNlIGN4PSIyODQiIGN5PSIzNjkiIHJ4PSIxMCIgcnk9IjUiIHRyYW5zZm9ybT0icm90YXRlKDI0IDI4NCAzNjkpIi8+CiAgICA8L2c+CiAgICA8dGV4dCB4PSIyNTYiIHk9IjQyNCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI4MDAiIGxldHRlci1zcGFjaW5nPSIxLjIiIGZpbGw9IiNmZmZmZmYiPlBPTElUSUNBTDwvdGV4dD4KICAgIDx0ZXh0IHg9IjI1NiIgeT0iNDQ0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMS41IiBsZXR0ZXItc3BhY2luZz0iMS42IiBmaWxsPSIjZmRlNjhhIj5HT1ZFUk5BTkNFPC90ZXh0PgogIDwvZz4KCiAgPCEtLSBFQ09OT01JQyAtLT4KICA8Zz4KICAgIDxyZWN0IHg9IjMzNiIgeT0iODAiIHdpZHRoPSIxNjAiIGhlaWdodD0iMzc2IiByeD0iMjAiIGZpbGw9InVybCgjZWNvbm9taWMpIiBzdHJva2U9IiNhM2U2MzUiIHN0cm9rZS13aWR0aD0iMiIvPgogICAgPGVsbGlwc2UgY3g9IjQxNiIgY3k9IjIzOCIgcng9Ijc2IiByeT0iMTMyIiBmaWxsPSJ1cmwoI2hhbG8pIi8+CiAgICA8ZyBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjgwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+CiAgICAgIDxjaXJjbGUgY3g9IjM3NCIgY3k9IjEzMCIgcj0iMjAiIGZpbGw9IiNmYWNjMTUiIHN0cm9rZT0iI2ExNjIwNyIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgICAgIDx0ZXh0IHg9IjM3NCIgeT0iMTM4IiBmb250LXNpemU9IjIyIiBmaWxsPSIjNzEzZjEyIj4kPC90ZXh0PgogICAgICA8Y2lyY2xlIGN4PSI0NjIiIGN5PSIxNTAiIHI9IjE1IiBmaWxsPSIjZmRlMDQ3IiBzdHJva2U9IiNhMTYyMDciIHN0cm9rZS13aWR0aD0iMyIvPgogICAgICA8dGV4dCB4PSI0NjIiIHk9IjE1NyIgZm9udC1zaXplPSIxNiIgZmlsbD0iIzcxM2YxMiI+JDwvdGV4dD4KICAgICAgPGNpcmNsZSBjeD0iNDUyIiBjeT0iMTEyIiByPSIxMCIgZmlsbD0iI2ZlZjA4YSIgc3Ryb2tlPSIjYTE2MjA3IiBzdHJva2Utd2lkdGg9IjIiLz4KICAgICAgPHRleHQgeD0iNDUyIiB5PSIxMTciIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiM3MTNmMTIiPiQ8L3RleHQ+CiAgICA8L2c+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0MTYsMjM4KSI+PHVzZSBocmVmPSIjZ3VhcmRpYW4iLz48L2c+CiAgICA8Y2lyY2xlIGN4PSI0MTYiIGN5PSIzMTgiIHI9IjIxIiBmaWxsPSIjMTQ1MzJkIiBzdHJva2U9IiNiZWYyNjQiIHN0cm9rZS13aWR0aD0iMyIvPgogICAgPHBhdGggZD0iTTQwMiAzMjggbDktOSA3IDYgMTItMTQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q5Zjk5ZCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICAgIDxwYXRoIGQ9Ik00MzAgMzExIGgtMTEgTTQzMCAzMTEgdjExIiBzdHJva2U9IiNkOWY5OWQiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8cGF0aCBkPSJNMzU2IDM5NCBMMzkwIDM3MiBMNDE0IDM4NCBMNDU2IDM0OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYTNlNjM1IiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogICAgPHBhdGggZD0iTTQ1NiAzNDggaC0xNyBNNDU2IDM0OCB2MTciIHN0cm9rZT0iI2EzZTYzNSIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDxnIGZpbGw9IiNmZWYwOGEiPjxjaXJjbGUgY3g9IjM1NiIgY3k9IjM5NCIgcj0iNSIvPjxjaXJjbGUgY3g9IjM5MCIgY3k9IjM3MiIgcj0iNSIvPjxjaXJjbGUgY3g9IjQxNCIgY3k9IjM4NCIgcj0iNSIvPjwvZz4KICAgIDx0ZXh0IHg9IjQxNiIgeT0iNDI0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjgwMCIgbGV0dGVyLXNwYWNpbmc9IjEuMiIgZmlsbD0iI2ZmZmZmZiI+RUNPTk9NSUM8L3RleHQ+CiAgICA8dGV4dCB4PSI0MTYiIHk9IjQ0NCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEuNSIgbGV0dGVyLXNwYWNpbmc9IjEuNiIgZmlsbD0iI2JlZjI2NCI+UFJPU1BFUklUWTwvdGV4dD4KICA8L2c+CgogIDx0ZXh0IHg9IjI1NiIgeT0iNDg2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgbGV0dGVyLXNwYWNpbmc9IjIiIGZpbGw9IiM5NGEzYjgiPkxJU1RFTiDCtyBERUNJREUgwrcgQlVJTEQ8L3RleHQ+Cjwvc3ZnPgo=",
+  "external_url": null,
+  "background_color": "0B1026",
+  "attributes": [
+    {
+      "trait_type": "Leadership Domain",
+      "value": "Social"
+    },
+    {
+      "trait_type": "Character Form",
+      "value": "Owl-Fox Guardian"
+    },
+    {
+      "trait_type": "Aura",
+      "value": "Teal Community"
+    },
+    {
+      "trait_type": "Emblem",
+      "value": "Heart Network"
+    },
+    {
+      "trait_type": "Evolution Stage",
+      "value": "Genesis"
+    }
+  ]
+}</textarea></label>
+<button id="connect">1. Connect Keplr/Leap (safrochain-1)</button>
+<button id="instantiate">2. Instantiate (owner/minter = walletku, initial_price 1)</button>
+<button id="mint">3. Mint NFT ke walletku (price 1 usaf)</button>
+<button id="list">4. List for sale (price 1 usaf)</button>
+<button id="buy">5. Buy exact 2 usaf (self-buy, 2x)</button>
+<button id="query">Query owner_of / all_nft_info / listing</button>
+<button id="transferBack">Fallback: transfer token ke alamat di bawah</button>
+<label>Transfer recipient <input id="recipient" placeholder="addr_safro1..."></label>
+<pre id="log">ready</pre>
+<script type="module">
+import { SigningCosmWasmClient } from "https://cdn.jsdelivr.net/npm/@cosmjs/cosmwasm-stargate@0.33.1/+esm";
+import { GasPrice } from "https://cdn.jsdelivr.net/npm/@cosmjs/stargate@0.33.1/+esm";
+const RPC="https://rpc.safrochain.network", CHAIN="safrochain-1";
+const log=(...a)=>{document.getElementById('log').textContent+="\n"+a.map(x=>typeof x==='string'?x:JSON.stringify(x,null,2)).join(' ')};
+let client,address;
+const chainInfo={chainId:CHAIN,chainName:"Safrochain",rpc:RPC,rest:"https://api.safrochain.network",
+ bip44:{coinType:118},
+ bech32Config:{bech32PrefixAccAddr:"addr_safro",bech32PrefixAccPub:"addr_safropub",bech32PrefixValAddr:"addr_safrovaloper",bech32PrefixValPub:"addr_safrovaloperpub",bech32PrefixConsAddr:"addr_safrovalcons",bech32PrefixConsPub:"addr_safrovalconspub"},
+ currencies:[{coinDenom:"SAF",coinMinimalDenom:"usaf",coinDecimals:6}],
+ feeCurrencies:[{coinDenom:"SAF",coinMinimalDenom:"usaf",coinDecimals:6,gasPriceStep:{low:0.05,average:0.0625,high:0.075}}],
+ stakeCurrency:{coinDenom:"SAF",coinMinimalDenom:"usaf",coinDecimals:6},features:["cosmwasm"]};
+async function connect(){
+ const keplr=window.keplr||window.leap;
+ if(!keplr) throw new Error("Keplr/Leap tidak terdeteksi. Buka halaman ini di browser dengan extension Keplr/Leap, atau pakai pesan manual di INSTANTIATE-MINT.md");
+ await keplr.experimentalSuggestChain(chainInfo);
+ await keplr.enable(CHAIN);
+ const signer=keplr.getOfflineSigner(CHAIN);
+ const accounts=await signer.getAccounts(); address=accounts[0].address;
+ client=await SigningCosmWasmClient.connectWithSigner(RPC,signer,{gasPrice:GasPrice.fromString("0.0625usaf")});
+ log("connected",address);
+ const bal=await client.getBalance(address,"usaf"); log("balance",bal.amount,"usaf");
+}
+const need=()=>{if(!client)throw new Error("Connect dulu");};
+const contract=()=>document.getElementById('contract').value.trim();
+const token=()=>document.getElementById('tokenId').value.trim()||"1";
+document.getElementById('connect').onclick=()=>connect().catch(e=>log("ERROR",e.message));
+document.getElementById('instantiate').onclick=async()=>{try{need();
+ const codeId=parseInt(document.getElementById('codeId').value,10); if(!codeId)throw new Error("Isi Code ID dulu");
+ const msg={name:"LEADR",symbol:"LEADR",minter:address,payment_denom:"usaf",initial_price:"1"};
+ const res=await client.instantiate(address,codeId,msg,"LEADR",{amount:[{denom:"usaf",amount:"15725"}],gas:"251600"},{admin:address});
+ document.getElementById('contract').value=res.contractAddress;
+ log("INSTANTIATED",res.contractAddress,"tx",res.transactionHash);}catch(e){log("ERROR",e.message)}};
+document.getElementById('mint').onclick=async()=>{try{need();
+ const extension=JSON.parse(document.getElementById('metadata').value);
+ const msg={mint:{token_id:token(),owner:address,token_uri:null,extension,price:"1"}};
+ const res=await client.execute(address,contract(),msg,{amount:[{denom:"usaf",amount:"37500"}],gas:"600000"},"LEADR mint quest3");
+ log("MINTED token",token(),"owner",address,"tx",res.transactionHash);}catch(e){log("ERROR",e.message)}};
+document.getElementById('list').onclick=async()=>{try{need();
+ const res=await client.execute(address,contract(),{list_for_sale:{token_id:token(),price:"1"}},{amount:[{denom:"usaf",amount:"14100"}],gas:"225600"},"LEADR list 1");
+ log("LISTED price 1 usaf, buy_price 2 usaf, tx",res.transactionHash);}catch(e){log("ERROR",e.message)}};
+document.getElementById('buy').onclick=async()=>{try{need();
+ const res=await client.execute(address,contract(),{buy:{token_id:token()}},{amount:[{denom:"usaf",amount:"14100"}],gas:"225600"},"LEADR buy 2x",[{denom:"usaf",amount:"2"}]);
+ log("BOUGHT exact 2 usaf (2x of 1), tx",res.transactionHash);}catch(e){log("ERROR",e.message)}};
+document.getElementById('query').onclick=async()=>{try{need();
+ log("owner_of",await client.queryContractSmart(contract(),{owner_of:{token_id:token()}}));
+ log("all_nft_info",await client.queryContractSmart(contract(),{all_nft_info:{token_id:token()}}));
+ log("listing",await client.queryContractSmart(contract(),{listing:{token_id:token()}}));}catch(e){log("ERROR",e.message)}};
+document.getElementById('transferBack').onclick=async()=>{try{need();
+ const recipient=document.getElementById('recipient').value.trim(); if(!recipient)throw new Error("Isi recipient");
+ const res=await client.execute(address,contract(),{transfer_nft:{recipient,token_id:token()}},{amount:[{denom:"usaf",amount:"14100"}],gas:"225600"},"LEADR transfer back");
+ log("TRANSFERRED to",recipient,"tx",res.transactionHash);}catch(e){log("ERROR",e.message)}};
+</script></body></html>
