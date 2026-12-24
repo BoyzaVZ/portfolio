@@ -1,33 +1,56 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LEADR Safrochain — Quest 3 + Quest 4 corrected</title>
+<title>LEADR Quest 3 + 4 — Simple</title>
 <style>
-body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;max-width:860px;margin:24px auto;padding:0 16px;line-height:1.5;color:#0f172a}
-button{display:block;width:100%;padding:13px;margin:9px 0;font-size:16px;font-weight:650;cursor:pointer;border-radius:10px;border:1px solid #0f766e;background:#ecfdf5}
-button:hover{background:#ccfbf1} input{width:100%;padding:10px;margin:4px 0 12px;box-sizing:border-box;font-size:15px}
-pre{background:#020617;color:#86efac;padding:14px;overflow:auto;white-space:pre-wrap;border-radius:12px;min-height:180px}
-.warn{background:#fff7ed;padding:12px;border:1px solid #fb923c;border-radius:12px}.ok{background:#ecfdf5;padding:12px;border:1px solid #14b8a6;border-radius:12px}
-code{word-break:break-all}.small{font-size:14px;color:#475569}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;max-width:760px;margin:0 auto;padding:20px 16px 36px;line-height:1.45;color:#0f172a;background:#f8fafc}
+h1{font-size:28px;margin:4px 0 6px}.sub{color:#475569;margin:0 0 18px}.warn{background:#fff7ed;border:1px solid #fb923c;border-radius:14px;padding:12px 14px;margin:14px 0}
+.big{display:block;width:100%;padding:20px 16px;margin:14px 0;font-size:21px;font-weight:800;border-radius:18px;border:2px solid #0f766e;background:#14b8a6;color:white;cursor:pointer;box-shadow:0 4px 14px #0f766e33}
+.big.secondary{background:#0f172a;border-color:#0f172a}.big.buy{background:#7c3aed;border-color:#7c3aed}.big:disabled{opacity:.55;cursor:wait}
+.big small{display:block;font-size:14px;font-weight:600;opacity:.92;margin-top:4px}
+.card{background:white;border:1px solid #e2e8f0;border-radius:16px;padding:14px;margin:16px 0}h2{font-size:18px;margin:0 0 10px}
+#steps{list-style:none;padding:0;margin:0}#steps li{padding:7px 0;border-bottom:1px solid #f1f5f9}#steps li:last-child{border:0}
+.badge{display:inline-block;min-width:74px;text-align:center;border-radius:999px;padding:2px 8px;margin-right:8px;font-size:12px;font-weight:800;background:#e2e8f0;color:#475569}
+li.running .badge{background:#fef3c7;color:#92400e}li.done .badge{background:#ccfbf1;color:#115e59}li.error .badge{background:#fee2e2;color:#991b1b}li.skipped .badge{background:#dbeafe;color:#1e40af}
+details{background:white;border:1px solid #e2e8f0;border-radius:16px;padding:12px 14px;margin:16px 0}summary{font-weight:800;cursor:pointer}
+label{display:block;margin:12px 0 4px;font-weight:650}input,textarea{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:10px;font-size:15px;background:white}
+textarea{min-height:150px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
+pre{background:#020617;color:#86efac;padding:14px;overflow:auto;white-space:pre-wrap;border-radius:14px;min-height:130px;font-size:13px}
+code{word-break:break-all}.small{font-size:14px;color:#475569}a{color:#0f766e;font-weight:700}
 </style></head><body>
-<h1>LEADR CW721 — Safrochain Quest 3 + 4</h1>
-<p>Chain <b>safrochain-1</b>, RPC <code>https://rpc.safrochain.network</code>, denom <b>usaf</b>. Setiap tombol = 1 transaksi yang kamu approve sendiri di Keplr/Leap. Halaman ini tidak pegang private key dan tidak auto-send.</p>
-<p class="warn"><b>Contract lama code 34 ditinggalkan.</b> Mulai dari Store Code wasm baru di halaman ini. Untuk Store → Instantiate → Mint → Update Metadata, wallet connect harus wallet Dyma fachri:<br><code>addr_safro1qj2p30l5zmdzl89kdvxmf2959g4qr3qs0ulz38</code><br>Untuk Buy, ganti ke <b>wallet lain</b> (buyer ≠ owner), lalu Connect ulang.</p>
-<p class="ok"><b>Urutan:</b> 1 Connect wallet fachri → 2 Store Code → 3 Instantiate <code>initial_price=1000</code> → 4 Mint token 1 <code>last_price=1000</code> → 5 Query verify → submit Quest 3 di Dyma dengan PNG preview → setelah diarahkan/approved: 6 Update Metadata → 7 ganti wallet lain, Connect, Buy exact <code>2000 usaf</code> → 8 Query verify → Check my wallet Quest 4.</p>
-<p class="small">Asset: <a href="./leadr-quest3.svg">SVG</a> · <a href="./leadr-quest3.png">PNG preview</a> · <a href="./cw721.wasm">cw721.wasm</a><br>
-Wasm SHA-256 yang diharapkan: <code>f62f7cedcf23a7bb1edc36993ce33611bc418ad94f22d646653881a076b2da80</code></p>
+<h1>LEADR Quest 3 + 4</h1>
+<p class="sub">Simple: 3 tombol besar. Halaman jalan berurutan sendiri, kamu cuma approve transaksi di Keplr.</p>
+<div class="warn"><b>Wallet Quest 3/Update:</b> <code>addr_safro1qj2p30l5zmdzl89kdvxmf2959g4qr3qs0ulz38</code><br>
+<b>Buy:</b> ganti ke wallet lain dulu, buyer tidak boleh owner.</div>
 
-<label>Code ID hasil Store Code <input id="codeId" inputmode="numeric" placeholder="terisi otomatis setelah Store Code"></label>
-<label>Contract address hasil Instantiate <input id="contract" placeholder="addr_safro1... (terisi otomatis setelah Instantiate)"></label>
+<button class="big" id="startQuest3">1. Mulai Quest 3<small>Connect → Store Code → Instantiate → Mint token 1 → Query</small></button>
+<button class="big secondary" id="updateQuest4">2. Update Metadata Quest 4<small>Connect wallet owner → update accessory → Query</small></button>
+<button class="big buy" id="buyOther">3. Buy 2000 Wallet Lain<small>Connect buyer ≠ owner → buy exact 2000 usaf → Query</small></button>
+
+<section class="card"><h2>Status</h2><ul id="steps">
+<li data-step="connect"><span class="badge">nunggu</span>Connect wallet</li>
+<li data-step="store"><span class="badge">nunggu</span>Store Code</li>
+<li data-step="instantiate"><span class="badge">nunggu</span>Instantiate initial_price 1000</li>
+<li data-step="mint"><span class="badge">nunggu</span>Mint token 1, last_price 1000</li>
+<li data-step="query"><span class="badge">nunggu</span>Query verify</li>
+<li data-step="update"><span class="badge">nunggu</span>Update Metadata</li>
+<li data-step="buy"><span class="badge">nunggu</span>Buy exact 2000 wallet lain</li>
+</ul></section>
+
+<section class="card"><h2>Hasil / resume</h2>
+<p class="small">Blok ini bisa di-copy. Code/contract/token juga disimpan di browser dan URL hash, jadi reload tidak mengulang instantiate/mint yang sudah jadi.</p>
+<textarea id="result" readonly>Belum ada hasil.</textarea></section>
+
+<details>
+<summary>Detail / resume manual</summary>
+<label>Code ID <input id="codeId" inputmode="numeric" placeholder="otomatis setelah Store Code"></label>
+<label>Contract address <input id="contract" placeholder="otomatis setelah Instantiate"></label>
 <label>Token ID <input id="tokenId" value="1"></label>
+<p class="small">Metadata: SVG 512×512 utuh di <code>image_data</code>, token_uri <code>data:application/json;base64</code>, 5 trait: background, body, eyes, accessory, emblem. Extension <code>{owner_of,last_price}</code>.</p>
+<p class="small">Asset: <a href="./leadr-quest3.svg">SVG</a> · <a href="./leadr-quest3.png">PNG preview</a> · <a href="./cw721.wasm">cw721.wasm</a><br>
+Wasm SHA-256: <code>f62f7cedcf23a7bb1edc36993ce33611bc418ad94f22d646653881a076b2da80</code></p>
+</details>
 
-<button id="connect">1. Connect Keplr/Leap (safrochain-1)</button>
-<button id="store">2. Store Code cw721.wasm dari wallet fachri</button>
-<button id="instantiate">3. Instantiate — creator/minter/admin = wallet connect, initial_price 1000</button>
-<button id="mint">4. Mint token 1 — SVG image_data + token_uri JSON base64, last_price 1000</button>
-<button id="query">5/8. Query verify owner_of + all_nft_info + listing</button>
-<button id="updateMetadata">6. Update Metadata — accessory: Gold Circlet → Gold Circlet of Leadership</button>
-<button id="buy">7. Buy wallet LAIN — exact 2x last_price (target 2000 usaf)</button>
-<pre id="log">ready — belum ada transaksi</pre>
+<pre id="log">ready — tap Mulai Quest 3</pre>
 
 <script type="module">
 import { SigningCosmWasmClient } from "https://cdn.jsdelivr.net/npm/@cosmjs/cosmwasm-stargate@0.33.1/+esm";
@@ -37,155 +60,233 @@ const RPC="https://rpc.safrochain.network", CHAIN="safrochain-1";
 const FACHRI="addr_safro1qj2p30l5zmdzl89kdvxmf2959g4qr3qs0ulz38";
 const EXPECTED_WASM_SHA256="f62f7cedcf23a7bb1edc36993ce33611bc418ad94f22d646653881a076b2da80";
 const SVG_B64="PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InRpdGxlIGRlc2MiPgogIDx0aXRsZSBpZD0idGl0bGUiPkxFQURSIFF1ZXN0IDMg4oCUIE93bC1Gb3ggR3VhcmRpYW48L3RpdGxlPgogIDxkZXNjIGlkPSJkZXNjIj5PcmlnaW5hbCBMRUFEUiBndWFyZGlhbiB3aXRoIGZpdmUgdHJhaXRzOiBiYWNrZ3JvdW5kIE1pZG5pZ2h0IFRlYWwgR3JhZGllbnQsIGJvZHkgT3dsLUZveCBHdWFyZGlhbiwgZXllcyBBbWJlciBGb2N1cywgYWNjZXNzb3J5IEdvbGQgQ2lyY2xldCwgZW1ibGVtIEhlYXJ0IE5ldHdvcmsuPC9kZXNjPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMwNzE4MmUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjU1IiBzdG9wLWNvbG9yPSIjMGIzNTUwIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzBmNzY2ZSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iaGFsbyIgY3g9IjUwJSIgY3k9IjQyJSIgcj0iNDUlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNWVlYWQ0IiBzdG9wLW9wYWNpdHk9IjAuNDIiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjYyIiBzdG9wLWNvbG9yPSIjMTRiOGE2IiBzdG9wLW9wYWNpdHk9IjAuMTYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTRiOGE2IiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImNsb2FrIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzE1NWU3NSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwODJmNDkiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImZ1ciIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmOGZhZmMiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYmFlNmZkIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KCiAgPCEtLSBiYWNrZ3JvdW5kOiBNaWRuaWdodCBUZWFsIEdyYWRpZW50IC0tPgogIDxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiBmaWxsPSJ1cmwoI2JnKSIvPgogIDxjaXJjbGUgY3g9IjI1NiIgY3k9IjIwNSIgcj0iMTkwIiBmaWxsPSJ1cmwoI2hhbG8pIi8+CiAgPGNpcmNsZSBjeD0iNDMwIiBjeT0iNzIiIHI9IjM0IiBmaWxsPSIjZmVmM2M3IiBvcGFjaXR5PSIwLjkyIi8+CiAgPGNpcmNsZSBjeD0iNDE2IiBjeT0iNjIiIHI9IjMxIiBmaWxsPSIjMGIzNTUwIiBvcGFjaXR5PSIwLjg4Ii8+CiAgPGcgZmlsbD0iI2NjZmJmMSI+CiAgICA8Y2lyY2xlIGN4PSI1OCIgY3k9IjYyIiByPSIzIi8+PGNpcmNsZSBjeD0iMTEyIiBjeT0iMzgiIHI9IjIiLz48Y2lyY2xlIGN4PSIzODIiIGN5PSI0MiIgcj0iMi41Ii8+CiAgICA8Y2lyY2xlIGN4PSI0NjgiIGN5PSIxNTAiIHI9IjMiLz48Y2lyY2xlIGN4PSI0MiIgY3k9IjE3MCIgcj0iMi41Ii8+PGNpcmNsZSBjeD0iOTIiIGN5PSIzMDAiIHI9IjIiLz4KICAgIDxjaXJjbGUgY3g9IjQzOCIgY3k9IjI5MiIgcj0iMi41Ii8+PGNpcmNsZSBjeD0iMzQ4IiBjeT0iMTEyIiByPSIyIi8+PGNpcmNsZSBjeD0iMTY0IiBjeT0iOTIiIHI9IjIiLz4KICA8L2c+CiAgPGcgc3Ryb2tlPSIjNWVlYWQ0IiBzdHJva2Utd2lkdGg9IjEuNiIgb3BhY2l0eT0iMC40MiI+CiAgICA8cGF0aCBkPSJNNTggNjIgTDExMiAzOCBMMTY0IDkyIEw5MiAxNzAgTDQyIDE3MCIgZmlsbD0ibm9uZSIvPgogICAgPHBhdGggZD0iTTM4MiA0MiBMNDMwIDcyIEw0NjggMTUwIEw0MzggMjkyIiBmaWxsPSJub25lIi8+CiAgPC9nPgogIDxwYXRoIGQ9Ik0wIDM4NiBRMTI4IDMzOCAyNTYgMzgyIFQ1MTIgMzc0IFY1MTIgSDAgWiIgZmlsbD0iIzA0MmYyZSIgb3BhY2l0eT0iMC41OCIvPgoKICA8IS0tIGJvZHk6IE93bC1Gb3ggR3VhcmRpYW4gLS0+CiAgPGc+CiAgICA8cGF0aCBkPSJNMTI4IDMzMCBRNjIgMjg2IDgyIDIwMiBRMTMyIDIzOCAxNTggMjkyIFoiIGZpbGw9IiMwZTc0OTAiLz4KICAgIDxwYXRoIGQ9Ik0zODQgMzMwIFE0NTAgMjg2IDQzMCAyMDIgUTM4MCAyMzggMzU0IDI5MiBaIiBmaWxsPSIjMGU3NDkwIi8+CiAgICA8cGF0aCBkPSJNMjU2IDIzOCBDMTkwIDIzOCAxNTAgMjkyIDE0MiA0MDIgTDM3MCA0MDIgQzM2MiAyOTIgMzIyIDIzOCAyNTYgMjM4IFoiIGZpbGw9InVybCgjY2xvYWspIi8+CiAgICA8cGF0aCBkPSJNMjU2IDI2MiBDMjE4IDI2MiAxOTYgMzA2IDE5MCA0MDIgTDMyMiA0MDIgQzMxNiAzMDYgMjk0IDI2MiAyNTYgMjYyIFoiIGZpbGw9IiNlY2ZlZmYiIG9wYWNpdHk9IjAuOTQiLz4KICAgIDxwYXRoIGQ9Ik0xNDIgNDAyIFEyNTYgMzY2IDM3MCA0MDIgTDM1NiA0MjQgUTI1NiAzOTQgMTU2IDQyNCBaIiBmaWxsPSIjZjU5ZTBiIi8+CiAgICA8cGF0aCBkPSJNMTcyIDEyNiBMMTQ2IDQyIEwyMjQgODggWiIgZmlsbD0iIzE2NGU2MyIvPgogICAgPHBhdGggZD0iTTM0MCAxMjYgTDM2NiA0MiBMMjg4IDg4IFoiIGZpbGw9IiMxNjRlNjMiLz4KICAgIDxwYXRoIGQ9Ik0xNzggMTEyIEwxNjQgNjYgTDIwOCA5MiBaIiBmaWxsPSIjZjU5ZTBiIi8+CiAgICA8cGF0aCBkPSJNMzM0IDExMiBMMzQ4IDY2IEwzMDQgOTIgWiIgZmlsbD0iI2Y1OWUwYiIvPgogICAgPGVsbGlwc2UgY3g9IjI1NiIgY3k9IjE2OCIgcng9IjEwNCIgcnk9Ijk2IiBmaWxsPSJ1cmwoI2Z1cikiLz4KICAgIDxwYXRoIGQ9Ik0xNjQgMTUwIFEyNTYgODIgMzQ4IDE1MCBRMzMwIDEwNCAyNTYgOTYgUTE4MiAxMDQgMTY0IDE1MCBaIiBmaWxsPSIjMTU1ZTc1Ii8+CiAgICA8cGF0aCBkPSJNMTkwIDIxOCBRMjU2IDI2OCAzMjIgMjE4IFEzMDYgMjgyIDI1NiAyOTIgUTIwNiAyODIgMTkwIDIxOCBaIiBmaWxsPSIjZTBmMmZlIi8+CiAgICA8cGF0aCBkPSJNMjM4IDIyNCBRMjU2IDIxNCAyNzQgMjI0IFEyNjYgMjQyIDI1NiAyNDYgUTI0NiAyNDIgMjM4IDIyNCBaIiBmaWxsPSIjZjU5ZTBiIi8+CiAgICA8cGF0aCBkPSJNMjU2IDI0NiBRMjU2IDI1OCAyNDIgMjY0IE0yNTYgMjQ2IFEyNTYgMjU4IDI3MCAyNjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzE2NGU2MyIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDxwYXRoIGQ9Ik0xNTAgMjAyIFExMDQgMjMwIDExOCAyODIgUTE1MCAyNTIgMTY4IDIyNiBaIiBmaWxsPSIjZjU5ZTBiIiBvcGFjaXR5PSIwLjkiLz4KICAgIDxwYXRoIGQ9Ik0zNjIgMjAyIFE0MDggMjMwIDM5NCAyODIgUTM2MiAyNTIgMzQ0IDIyNiBaIiBmaWxsPSIjZjU5ZTBiIiBvcGFjaXR5PSIwLjkiLz4KICA8L2c+CgogIDwhLS0gZXllczogQW1iZXIgRm9jdXMgLS0+CiAgPGc+CiAgICA8ZWxsaXBzZSBjeD0iMjE0IiBjeT0iMTc2IiByeD0iMjciIHJ5PSIzMSIgZmlsbD0iIzA4MmY0OSIvPgogICAgPGVsbGlwc2UgY3g9IjI5OCIgY3k9IjE3NiIgcng9IjI3IiByeT0iMzEiIGZpbGw9IiMwODJmNDkiLz4KICAgIDxjaXJjbGUgY3g9IjIxNCIgY3k9IjE3OCIgcj0iMTciIGZpbGw9IiNmNTllMGIiLz4KICAgIDxjaXJjbGUgY3g9IjI5OCIgY3k9IjE3OCIgcj0iMTciIGZpbGw9IiNmNTllMGIiLz4KICAgIDxjaXJjbGUgY3g9IjIxNCIgY3k9IjE3OCIgcj0iOCIgZmlsbD0iIzExMTgyNyIvPgogICAgPGNpcmNsZSBjeD0iMjk4IiBjeT0iMTc4IiByPSI4IiBmaWxsPSIjMTExODI3Ii8+CiAgICA8Y2lyY2xlIGN4PSIyMDgiIGN5PSIxNzAiIHI9IjQiIGZpbGw9IiNmZmZmZmYiLz4KICAgIDxjaXJjbGUgY3g9IjI5MiIgY3k9IjE3MCIgcj0iNCIgZmlsbD0iI2ZmZmZmZiIvPgogICAgPHBhdGggZD0iTTE4NCAxNDAgUTIxNCAxMjYgMjQ0IDE0MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTY0ZTYzIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPHBhdGggZD0iTTI2OCAxNDAgUTI5OCAxMjYgMzI4IDE0MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTY0ZTYzIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwvZz4KCiAgPCEtLSBhY2Nlc3Nvcnk6IEdvbGQgQ2lyY2xldCAtLT4KICA8Zz4KICAgIDxwYXRoIGQ9Ik0xNzggMTE2IFEyNTYgNzYgMzM0IDExNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmJiZjI0IiBzdHJva2Utd2lkdGg9IjEzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDxwYXRoIGQ9Ik0xNzggMTE2IFEyNTYgNzYgMzM0IDExNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmVmM2M3IiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPHBhdGggZD0iTTI1NiA3OCBMMjc0IDEwMiBMMjU2IDEyOCBMMjM4IDEwMiBaIiBmaWxsPSIjMTRiOGE2IiBzdHJva2U9IiNmYmJmMjQiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogICAgPGNpcmNsZSBjeD0iMjU2IiBjeT0iMTAzIiByPSI2IiBmaWxsPSIjZWNmZWZmIi8+CiAgPC9nPgoKICA8IS0tIGVtYmxlbTogSGVhcnQgTmV0d29yayAtLT4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNTYgMzI2KSI+CiAgICA8Y2lyY2xlIHI9IjQzIiBmaWxsPSIjMDgyZjQ5IiBzdHJva2U9IiNmYmJmMjQiIHN0cm9rZS13aWR0aD0iNSIvPgogICAgPHBhdGggZD0iTTAgMjQgQy0zNCAyIC0yOCAtMjQgLTEyIC0yNCBDLTQgLTI0IDAgLTE4IDAgLTEyIEMwIC0xOCA0IC0yNCAxMiAtMjQgQzI4IC0yNCAzNCAyIDAgMjQgWiIgZmlsbD0iI2ZiNzE4NSIvPgogICAgPGcgc3Ryb2tlPSIjY2NmYmYxIiBzdHJva2Utd2lkdGg9IjIuNCI+CiAgICAgIDxwYXRoIGQ9Ik0tMjQgLTEyIEwwIDQgTDI0IC0xMiBNLTE2IDEyIEwwIDQgTDE2IDEyIi8+CiAgICA8L2c+CiAgICA8ZyBmaWxsPSIjZWNmZWZmIj4KICAgICAgPGNpcmNsZSBjeD0iLTI0IiBjeT0iLTEyIiByPSI0Ii8+PGNpcmNsZSBjeD0iMjQiIGN5PSItMTIiIHI9IjQiLz4KICAgICAgPGNpcmNsZSBjeD0iLTE2IiBjeT0iMTIiIHI9IjQiLz48Y2lyY2xlIGN4PSIxNiIgY3k9IjEyIiByPSI0Ii8+PGNpcmNsZSBjeD0iMCIgY3k9IjQiIHI9IjQiLz4KICAgIDwvZz4KICA8L2c+CgogIDwhLS0gRml2ZSBsYWJlbGVkIHRyYWl0cyAtLT4KICA8cmVjdCB4PSIyNCIgeT0iNDE0IiB3aWR0aD0iNDY0IiBoZWlnaHQ9Ijc2IiByeD0iMTYiIGZpbGw9IiMwMjA2MTciIG9wYWNpdHk9IjAuNzgiLz4KICA8ZyBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgZmlsbD0iI2UwZjJmZSI+CiAgICA8dGV4dCB4PSIzOCIgeT0iNDQwIj48dHNwYW4gZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzVlZWFkNCI+YmFja2dyb3VuZDo8L3RzcGFuPiBNaWRuaWdodCBUZWFsIEdyYWRpZW50PC90ZXh0PgogICAgPHRleHQgeD0iMzgiIHk9IjQ2NCI+PHRzcGFuIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiM1ZWVhZDQiPmJvZHk6PC90c3Bhbj4gT3dsLUZveCBHdWFyZGlhbjwvdGV4dD4KICAgIDx0ZXh0IHg9IjM4IiB5PSI0ODYiPjx0c3BhbiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjNWVlYWQ0Ij5leWVzOjwvdHNwYW4+IEFtYmVyIEZvY3VzPC90ZXh0PgogICAgPHRleHQgeD0iMzI2IiB5PSI0NDAiPjx0c3BhbiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjNWVlYWQ0Ij5hY2Nlc3Nvcnk6PC90c3Bhbj4gR29sZCBDaXJjbGV0PC90ZXh0PgogICAgPHRleHQgeD0iMzI2IiB5PSI0NjQiPjx0c3BhbiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjNWVlYWQ0Ij5lbWJsZW06PC90c3Bhbj4gSGVhcnQgTmV0d29yazwvdGV4dD4KICAgIDx0ZXh0IHg9IjMyNiIgeT0iNDg2IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmJiZjI0Ij5MRUFEUiAjMTwvdGV4dD4KICA8L2c+Cjwvc3ZnPgo=";
-const logEl=document.getElementById('log');
-const log=(...a)=>{logEl.textContent+="\n"+a.map(x=>typeof x==='string'?x:JSON.stringify(x,null,2)).join(' '); logEl.scrollTop=logEl.scrollHeight;};
-let client,address;
+const LS_KEY="leadrQuestSimpleStateV1";
+let client=null,address=null,busy=false;
+let state={codeId:"",contract:"",tokenId:"1",storeTx:"",instantiateTx:"",mintTx:"",updateTx:"",buyTx:"",buyer:""};
 
-const chainInfo={chainId:CHAIN,chainName:"Safrochain",rpc:RPC,rest:"https://api.safrochain.network",
- bip44:{coinType:118},
+const $=id=>document.getElementById(id);
+const logEl=$('log');
+function log(...a){logEl.textContent+="\n"+a.map(x=>typeof x==='string'?x:JSON.stringify(x,null,2)).join(' ');logEl.scrollTop=logEl.scrollHeight;}
+function setStep(name,status,text){
+  const li=document.querySelector(`[data-step="${name}"]`); if(!li)return;
+  li.className=status; li.querySelector('.badge').textContent={running:'jalan',done:'selesai',error:'error',skipped:'skip'}[status]||'nunggu';
+  if(text) li.childNodes[1].textContent=' '+text;
+}
+function resetSteps(names){names.forEach(n=>setStep(n,'',null));}
+function saveState(){
+  state.codeId=$('codeId').value.trim(); state.contract=$('contract').value.trim(); state.tokenId=$('tokenId').value.trim()||'1';
+  try{localStorage.setItem(LS_KEY,JSON.stringify(state));}catch(e){}
+  const p=new URLSearchParams();
+  if(state.codeId)p.set('code',state.codeId); if(state.contract)p.set('contract',state.contract); if(state.tokenId)p.set('token',state.tokenId);
+  history.replaceState(null,'','#'+p.toString());
+  renderResult();
+}
+function loadState(){
+  try{const raw=localStorage.getItem(LS_KEY); if(raw) state={...state,...JSON.parse(raw)};}catch(e){}
+  const src=location.hash&&location.hash.length>1?location.hash.slice(1):location.search.slice(1);
+  const p=new URLSearchParams(src);
+  if(p.get('code'))state.codeId=p.get('code'); if(p.get('contract'))state.contract=p.get('contract'); if(p.get('token'))state.tokenId=p.get('token');
+  $('codeId').value=state.codeId||''; $('contract').value=state.contract||''; $('tokenId').value=state.tokenId||'1';
+  if(state.codeId)setStep('store','done','Store Code — code_id '+state.codeId);
+  if(state.contract)setStep('instantiate','done','Instantiate — '+state.contract);
+  renderResult();
+}
+function renderResult(extra={}){
+  const lines=[
+    'LEADR Quest 3/4 result',
+    'holder_wallet: '+FACHRI,
+    'code_id: '+(state.codeId||'<belum>'),
+    'contract: '+(state.contract||'<belum>'),
+    'token_id: '+(state.tokenId||'1'),
+    'store_tx: '+(state.storeTx||'<belum>'),
+    'instantiate_tx: '+(state.instantiateTx||'<belum>'),
+    'mint_tx: '+(state.mintTx||'<belum>'),
+    'update_metadata_tx: '+(state.updateTx||'<belum>'),
+    'buy_tx: '+(state.buyTx||'<belum>'),
+    'buyer_wallet: '+(state.buyer||'<belum>'),
+  ];
+  for(const [k,v] of Object.entries(extra)) lines.push(k+': '+(typeof v==='string'?v:JSON.stringify(v)));
+  $('result').value=lines.join('\n');
+}
+['codeId','contract','tokenId'].forEach(id=>$(id).addEventListener('change',saveState));
+
+const chainInfo={chainId:CHAIN,chainName:"Safrochain",rpc:RPC,rest:"https://api.safrochain.network",bip44:{coinType:118},
  bech32Config:{bech32PrefixAccAddr:"addr_safro",bech32PrefixAccPub:"addr_safropub",bech32PrefixValAddr:"addr_safrovaloper",bech32PrefixValPub:"addr_safrovaloperpub",bech32PrefixConsAddr:"addr_safrovalcons",bech32PrefixConsPub:"addr_safrovalconspub"},
  currencies:[{coinDenom:"SAF",coinMinimalDenom:"usaf",coinDecimals:6}],
  feeCurrencies:[{coinDenom:"SAF",coinMinimalDenom:"usaf",coinDecimals:6,gasPriceStep:{low:0.05,average:0.0625,high:0.075}}],
  stakeCurrency:{coinDenom:"SAF",coinMinimalDenom:"usaf",coinDecimals:6},features:["cosmwasm"]};
 
-function fee(gas){ return {amount:[{denom:"usaf",amount:String(Math.ceil(gas*0.0625))}],gas:String(gas)}; }
-function need(){ if(!client||!address) throw new Error("Connect dulu"); }
-function requireFachri(step){
-  need();
-  if(address!==FACHRI) throw new Error(step+" harus dari wallet Dyma fachri "+FACHRI+" — wallet connect sekarang: "+address);
-}
-function contract(){ const v=document.getElementById('contract').value.trim(); if(!v) throw new Error("Contract address kosong — Instantiate dulu atau paste contract baru"); return v; }
-function token(){ return document.getElementById('tokenId').value.trim()||"1"; }
-function b64Utf8(text){ return btoa(unescape(encodeURIComponent(text))); }
-function metadata(accessory="Gold Circlet"){
-  return {
-    name:"LEADR #1 — Owl-Fox Guardian",
-    description:"Original LEADR guardian for Safrochain Dyma Quest 3 and Quest 4. Five labeled traits: background, body, eyes, accessory, and emblem. The complete 512x512 SVG is embedded in image_data.",
-    image_data:"data:image/svg+xml;base64,"+SVG_B64,
-    background_color:"07182E",
-    attributes:[
-      {trait_type:"background",value:"Midnight Teal Gradient"},
-      {trait_type:"body",value:"Owl-Fox Guardian"},
-      {trait_type:"eyes",value:"Amber Focus"},
-      {trait_type:"accessory",value:accessory},
-      {trait_type:"emblem",value:"Heart Network"}
-    ]
-  };
-}
-function tokenUri(meta){ return "data:application/json;base64,"+b64Utf8(JSON.stringify(meta)); }
-async function sha256Hex(buf){
-  const digest=await crypto.subtle.digest("SHA-256",buf);
-  return [...new Uint8Array(digest)].map(b=>b.toString(16).padStart(2,"0")).join("");
-}
-async function connect(){
+function fee(gas){return{amount:[{denom:"usaf",amount:String(Math.ceil(gas*0.0625))}],gas:String(gas)};}
+function contractAddr(){saveState(); if(!state.contract)throw new Error('Contract kosong. Jalankan Mulai Quest 3 dulu, atau isi contract di Detail/resume.'); return state.contract;}
+function tokenId(){return $('tokenId').value.trim()||'1';}
+function b64Utf8(t){return btoa(unescape(encodeURIComponent(t)));}
+function metadata(accessory="Gold Circlet"){return{
+  name:"LEADR #1 — Owl-Fox Guardian",
+  description:"Original LEADR guardian for Safrochain Dyma Quest 3 and Quest 4. Five labeled traits: background, body, eyes, accessory, and emblem. The complete 512x512 SVG is embedded in image_data.",
+  image_data:"data:image/svg+xml;base64,"+SVG_B64,background_color:"07182E",
+  attributes:[
+    {trait_type:"background",value:"Midnight Teal Gradient"},
+    {trait_type:"body",value:"Owl-Fox Guardian"},
+    {trait_type:"eyes",value:"Amber Focus"},
+    {trait_type:"accessory",value:accessory},
+    {trait_type:"emblem",value:"Heart Network"}]};}
+function tokenUri(meta){return "data:application/json;base64,"+b64Utf8(JSON.stringify(meta));}
+async function sha256Hex(buf){const d=await crypto.subtle.digest("SHA-256",buf);return[...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,"0")).join("");}
+
+async function connectStep(){
+  setStep('connect','running','Connect wallet');
   const keplr=window.keplr||window.leap;
-  if(!keplr) throw new Error("Keplr/Leap tidak terdeteksi. Buka halaman ini di DApps browser Keplr/Leap.");
-  await keplr.experimentalSuggestChain(chainInfo);
-  await keplr.enable(CHAIN);
-  const signer=keplr.getOfflineSigner(CHAIN);
-  const accounts=await signer.getAccounts(); address=accounts[0].address;
+  if(!keplr)throw new Error('Keplr/Leap tidak terdeteksi. Buka halaman ini di DApps browser Keplr.');
+  await keplr.experimentalSuggestChain(chainInfo); await keplr.enable(CHAIN);
+  const signer=keplr.getOfflineSigner(CHAIN); const accounts=await signer.getAccounts(); address=accounts[0].address;
   client=await SigningCosmWasmClient.connectWithSigner(RPC,signer,{gasPrice:GasPrice.fromString("0.0625usaf")});
   const bal=await client.getBalance(address,"usaf");
-  log("CONNECTED",address,"balance",bal.amount,"usaf",address===FACHRI?"(wallet Dyma fachri — siap Store/Instantiate/Mint/Update)":"(BUKAN wallet fachri — hanya untuk Buy wallet lain)");
+  setStep('connect','done','Connect — '+address);
+  log('CONNECTED',address,'balance',bal.amount,'usaf');
+  return address;
 }
-async function queryAll(){
-  need(); const c=contract(), id=token();
+function requireFachri(step){
+  if(address!==FACHRI)throw new Error(step+' harus wallet fachri '+FACHRI+'. Wallet connect sekarang: '+address+'. Ganti account Keplr lalu tap tombol yang sama lagi.');
+}
+async function queryVerify(label='Query verify'){
+  setStep('query','running',label);
+  const c=contractAddr(),id=tokenId();
   const [ownerOf,all,listing,minter,owner]=await Promise.all([
     client.queryContractSmart(c,{owner_of:{token_id:id}}),
     client.queryContractSmart(c,{all_nft_info:{token_id:id}}),
     client.queryContractSmart(c,{listing:{token_id:id}}),
     client.queryContractSmart(c,{minter:{}}),
-    client.queryContractSmart(c,{owner:{}})
-  ]);
-  let decoded=null, uriError=null;
-  try{
-    const uri=all.info.token_uri||"";
-    if(!uri.startsWith("data:application/json;base64,")) throw new Error("token_uri bukan data:application/json;base64");
-    decoded=JSON.parse(decodeURIComponent(escape(atob(uri.split(",")[1]))));
-  }catch(e){ uriError=e.message; }
+    client.queryContractSmart(c,{owner:{}})]);
+  let decoded=null,decodeError=null;
+  try{const uri=all.info.token_uri||'';
+    if(!uri.startsWith('data:application/json;base64,'))throw new Error('token_uri bukan data:application/json;base64');
+    decoded=JSON.parse(decodeURIComponent(escape(atob(uri.split(',')[1]))));
+  }catch(e){decodeError=e.message;}
   const ext=all.info.extension||{};
-  const summary={
-    contract:c, token_id:id,
-    contract_owner:owner.owner, minter:minter.minter,
-    owner_of_query:ownerOf.owner,
-    extension_owner_of:ext.owner_of,
-    extension_last_price:ext.last_price,
-    listing:listing,
-    token_uri_prefix:(all.info.token_uri||"").slice(0,38),
-    token_uri_chars:(all.info.token_uri||"").length,
-    token_uri_decode_error:uriError,
-    decoded_name:decoded?.name,
-    decoded_attributes:decoded?.attributes,
-    extension_attributes:ext.attributes,
-    image_data_matches_full_svg:ext.image_data==="data:image/svg+xml;base64,"+SVG_B64,
-    decoded_image_data_matches_full_svg:decoded?.image_data==="data:image/svg+xml;base64,"+SVG_B64
-  };
-  log("QUERY VERIFY",summary);
-  return {ownerOf,all,listing,minter,owner,decoded,summary};
+  const summary={contract:c,token_id:id,contract_owner:owner.owner,minter:minter.minter,owner_of:ownerOf.owner,
+    extension_owner_of:ext.owner_of,extension_last_price:ext.last_price,listing,
+    attributes:ext.attributes,decoded_attributes:decoded?.attributes,
+    image_data_full_svg:ext.image_data==='data:image/svg+xml;base64,'+SVG_B64,
+    decoded_image_data_full_svg:decoded?.image_data==='data:image/svg+xml;base64,'+SVG_B64,
+    token_uri_chars:(all.info.token_uri||'').length,token_uri_decode_error:decodeError};
+  log('QUERY VERIFY',summary);
+  setStep('query','done',label+' — owner '+ownerOf.owner+', last_price '+ext.last_price);
+  renderResult({query_owner_of:ownerOf.owner,query_extension_owner_of:ext.owner_of,query_last_price:ext.last_price,query_buy_price:listing.buy_price});
+  return{ownerOf,all,listing,minter,owner,decoded,summary};
+}
+async function tokenExists(){
+  try{const ownerOf=await client.queryContractSmart(contractAddr(),{owner_of:{token_id:tokenId()}});return ownerOf;}
+  catch(e){const m=String(e.message||e).toLowerCase();
+    if(m.includes('not found')||m.includes('tokeninfo')||m.includes('tokens'))return null;
+    throw e;}
+}
+async function runGuarded(fn){
+  if(busy)return; busy=true;
+  document.querySelectorAll('.big').forEach(b=>b.disabled=true);
+  try{await fn();}
+  catch(e){log('STOP — sequence berhenti. Perbaiki error ini lalu tap tombol yang sama untuk resume:',e.message||String(e));}
+  finally{busy=false;document.querySelectorAll('.big').forEach(b=>b.disabled=false);saveState();}
 }
 
-document.getElementById('connect').onclick=()=>connect().catch(e=>log("ERROR",e.message));
+$('startQuest3').onclick=()=>runGuarded(async()=>{
+  resetSteps(['connect','store','instantiate','mint','query']);
+  if(state.codeId)setStep('store','skipped','Store Code — sudah ada code_id '+state.codeId);
+  if(state.contract)setStep('instantiate','skipped','Instantiate — sudah ada contract');
+  await connectStep(); requireFachri('Mulai Quest 3');
 
-document.getElementById('store').onclick=async()=>{try{
-  requireFachri("Store Code");
-  const res=await fetch("./cw721.wasm",{cache:"no-store"});
-  if(!res.ok) throw new Error("Fetch cw721.wasm gagal HTTP "+res.status);
-  const buf=await res.arrayBuffer(); const sha=await sha256Hex(buf);
-  log("WASM fetched",buf.byteLength,"bytes","sha256",sha);
-  if(sha!==EXPECTED_WASM_SHA256) throw new Error("SHA-256 wasm tidak cocok, Store dibatalkan");
-  if(!confirm("Store Code cw721.wasm ("+buf.byteLength+" bytes) dari wallet fachri?\nFee maks 325000 usaf, gas 5200000.")) return log("Store dibatalkan user");
-  const up=await client.upload(address,new Uint8Array(buf),fee(5200000),"LEADR CW721 Quest4 corrected v2");
-  document.getElementById('codeId').value=String(up.codeId);
-  log("STORE CODE OK code_id",up.codeId,"checksum",up.checksum,"tx",up.transactionHash);
-}catch(e){log("ERROR",e.message)}};
+  if(!state.codeId){
+    setStep('store','running','Store Code — fetch + cek SHA wasm');
+    try{
+      const res=await fetch('./cw721.wasm',{cache:'no-store'});
+      if(!res.ok)throw new Error('Fetch cw721.wasm gagal HTTP '+res.status+'. File wasm belum terupload ke GitHub Pages.');
+      const buf=await res.arrayBuffer(),sha=await sha256Hex(buf);
+      log('WASM',buf.byteLength,'bytes','sha256',sha);
+      if(sha!==EXPECTED_WASM_SHA256)throw new Error('SHA-256 wasm tidak cocok. Store dibatalkan.');
+      setStep('store','running','Store Code — approve di Keplr');
+      const up=await client.upload(address,new Uint8Array(buf),fee(5200000),'LEADR CW721 Quest4 corrected v2');
+      state.codeId=String(up.codeId);state.storeTx=up.transactionHash;$('codeId').value=state.codeId;saveState();
+      setStep('store','done','Store Code — code_id '+state.codeId);
+      log('STORE OK code_id',state.codeId,'checksum',up.checksum,'tx',state.storeTx);
+    }catch(e){setStep('store','error','Store Code — '+e.message);throw e;}
+  }
 
-document.getElementById('instantiate').onclick=async()=>{try{
-  requireFachri("Instantiate");
-  const codeId=parseInt(document.getElementById('codeId').value,10);
-  if(!codeId) throw new Error("Code ID kosong — Store Code dulu");
-  if(!confirm("Instantiate code_id "+codeId+"?\nCreator/minter/admin = "+address+"\ninitial_price=1000 usaf, fee maks 18750 usaf.")) return log("Instantiate dibatalkan user");
-  const msg={name:"LEADR",symbol:"LEADR",minter:address,payment_denom:"usaf",initial_price:"1000"};
-  const res=await client.instantiate(address,codeId,msg,"LEADR Quest3 Quest4",fee(300000),{admin:address});
-  document.getElementById('contract').value=res.contractAddress;
-  log("INSTANTIATED contract",res.contractAddress,"creator/minter/admin",address,"initial_price","1000","tx",res.transactionHash);
-}catch(e){log("ERROR",e.message)}};
+  if(!state.contract){
+    setStep('instantiate','running','Instantiate — approve di Keplr');
+    try{
+      const codeId=parseInt(state.codeId,10); if(!codeId)throw new Error('Code ID kosong/tidak valid');
+      const msg={name:'LEADR',symbol:'LEADR',minter:address,payment_denom:'usaf',initial_price:'1000'};
+      const res=await client.instantiate(address,codeId,msg,'LEADR Quest3 Quest4',fee(300000),{admin:address});
+      state.contract=res.contractAddress;state.instantiateTx=res.transactionHash;$('contract').value=state.contract;saveState();
+      setStep('instantiate','done','Instantiate — '+state.contract);
+      log('INSTANTIATED contract',state.contract,'creator/minter/admin',address,'tx',state.instantiateTx);
+    }catch(e){setStep('instantiate','error','Instantiate — '+e.message);throw e;}
+  }
 
-document.getElementById('mint').onclick=async()=>{try{
-  requireFachri("Mint");
-  const meta=metadata(); const uri=tokenUri(meta);
-  const extension={...meta,owner_of:address,last_price:"1000"};
-  const msg={mint:{token_id:token(),owner:address,token_uri:uri,extension,price:"1000"}};
-  log("MINT prepared token",token(),"owner",address,"last_price","1000","token_uri_chars",uri.length,"traits",meta.attributes);
-  if(!confirm("Mint token "+token()+" ke wallet fachri?\nlast_price=1000 usaf, fee maks 56250 usaf, gas 900000.")) return log("Mint dibatalkan user");
-  const res=await client.execute(address,contract(),msg,fee(900000),"LEADR mint Quest3");
-  log("MINTED token",token(),"owner",address,"last_price","1000","tx",res.transactionHash);
-  await queryAll();
-}catch(e){log("ERROR",e.message)}};
+  setStep('mint','running','Mint — cek token dulu');
+  try{
+    const existing=await tokenExists();
+    if(existing){
+      setStep('mint','skipped','Mint — token '+tokenId()+' sudah ada, owner '+existing.owner);
+      log('MINT SKIP token sudah ada, tidak mint ulang',existing);
+    }else{
+      const meta=metadata(),uri=tokenUri(meta);
+      const msg={mint:{token_id:tokenId(),owner:address,token_uri:uri,extension:{...meta,owner_of:address,last_price:'1000'},price:'1000'}};
+      setStep('mint','running','Mint token '+tokenId()+' — approve di Keplr');
+      const res=await client.execute(address,contractAddr(),msg,fee(900000),'LEADR mint Quest3');
+      state.mintTx=res.transactionHash;saveState();
+      setStep('mint','done','Mint token '+tokenId()+' — tx '+state.mintTx);
+      log('MINTED token',tokenId(),'owner',address,'last_price','1000','tx',state.mintTx);
+    }
+  }catch(e){setStep('mint','error','Mint — '+e.message);throw e;}
 
-document.getElementById('query').onclick=()=>queryAll().catch(e=>log("ERROR",e.message));
+  const q=await queryVerify('Query verify Quest 3');
+  if(q.ownerOf.owner!==FACHRI)throw new Error('Query owner bukan wallet fachri: '+q.ownerOf.owner);
+  if(String(q.all.info.extension.last_price)!=='1000')throw new Error('Query last_price bukan 1000: '+q.all.info.extension.last_price);
+  log('QUEST 3 SIAP SUBMIT — attach PNG preview leadr-quest3.png, copy blok Hasil/resume.');
+});
 
-document.getElementById('updateMetadata').onclick=async()=>{try{
-  requireFachri("Update Metadata");
-  const before=await queryAll();
-  const meta=metadata("Gold Circlet of Leadership"); const uri=tokenUri(meta);
-  const extension={...meta,owner_of:before.all.info.extension.owner_of,last_price:before.all.info.extension.last_price};
-  const msg={update_metadata:{token_id:token(),token_uri:uri,clear_token_uri:false,extension}};
-  if(!confirm("Update metadata token "+token()+"?\naccessory: Gold Circlet → Gold Circlet of Leadership\nimage_data SVG tetap utuh, owner_of/last_price dipertahankan contract.\nFee maks 56250 usaf, gas 900000.")) return log("Update Metadata dibatalkan user");
-  const res=await client.execute(address,contract(),msg,fee(900000),"LEADR update metadata Quest4");
-  log("METADATA UPDATED token",token(),"accessory","Gold Circlet of Leadership","tx",res.transactionHash);
-  await queryAll();
-}catch(e){log("ERROR",e.message)}};
+$('updateQuest4').onclick=()=>runGuarded(async()=>{
+  resetSteps(['connect','query','update']);
+  await connectStep(); requireFachri('Update Metadata');
+  if(!state.contract)throw new Error('Contract kosong. Jalankan Mulai Quest 3 dulu atau isi contract di Detail/resume.');
+  const before=await queryVerify('Query sebelum update');
+  setStep('update','running','Update Metadata — approve di Keplr');
+  try{
+    const meta=metadata('Gold Circlet of Leadership'),uri=tokenUri(meta);
+    const ext={...meta,owner_of:before.all.info.extension.owner_of,last_price:before.all.info.extension.last_price};
+    const msg={update_metadata:{token_id:tokenId(),token_uri:uri,clear_token_uri:false,extension:ext}};
+    const res=await client.execute(address,contractAddr(),msg,fee(900000),'LEADR update metadata Quest4');
+    state.updateTx=res.transactionHash;saveState();
+    setStep('update','done','Update Metadata — accessory Gold Circlet of Leadership');
+    log('METADATA UPDATED tx',state.updateTx);
+  }catch(e){setStep('update','error','Update Metadata — '+e.message);throw e;}
+  await queryVerify('Query verify setelah update');
+  log('UPDATE SELESAI — lanjut ganti wallet lain lalu tap Buy 2000 Wallet Lain.');
+});
 
-document.getElementById('buy').onclick=async()=>{try{
-  need();
-  const before=await queryAll();
-  const owner=before.listing.owner, buyPrice=String(before.listing.buy_price), lastPrice=String(before.listing.last_price);
-  if(address===owner) throw new Error("Buyer masih owner ("+owner+"). Ganti account Keplr ke wallet lain, lalu Connect ulang.");
-  if(!before.listing.listed) throw new Error("Token tidak listed");
-  const warn=lastPrice==="1000"&&buyPrice==="2000"?"Target quest cocok: last_price 1000 → buy 2000.":"PERINGATAN: last_price sekarang "+lastPrice+", buy exact "+buyPrice+" (bukan target awal 1000→2000).";
-  if(!confirm("Buy token "+token()+" dari wallet lain?\nBuyer: "+address+"\nPrevious owner: "+owner+"\n"+warn+"\nFunds exact "+buyPrice+" usaf ke previous owner, fee maks 18750 usaf.")) return log("Buy dibatalkan user");
-  const res=await client.execute(address,contract(),{buy:{token_id:token()}},fee(300000),"LEADR buy 2x Quest4",[{denom:"usaf",amount:buyPrice}]);
-  log("BOUGHT token",token(),"buyer",address,"previous_owner",owner,"paid",buyPrice,"usaf","new_last_price",buyPrice,"tx",res.transactionHash);
-  await queryAll();
-}catch(e){log("ERROR",e.message)}};
+$('buyOther').onclick=()=>runGuarded(async()=>{
+  resetSteps(['connect','query','buy']);
+  await connectStep();
+  if(!state.contract)throw new Error('Contract kosong. Jalankan Mulai Quest 3 dulu atau isi contract di Detail/resume.');
+  const before=await queryVerify('Query sebelum buy');
+  const owner=before.listing.owner,last=String(before.listing.last_price),buy=String(before.listing.buy_price);
+  setStep('buy','running','Buy — cek buyer/owner/harga');
+  try{
+    if(address===owner)throw new Error('Buyer masih owner '+owner+'. Ganti account Keplr ke wallet lain, lalu tap Buy lagi.');
+    if(address===FACHRI)throw new Error('Buyer masih wallet fachri qj2. Ganti ke wallet lain, lalu tap Buy lagi.');
+    if(!before.listing.listed)throw new Error('Token tidak listed.');
+    if(last!=='1000'||buy!=='2000')throw new Error('Harga tidak target quest: last_price='+last+', buy_price='+buy+'. Buy dibatalkan, harus 1000 -> 2000.');
+    setStep('buy','running','Buy exact 2000 — approve di Keplr, buyer '+address);
+    const res=await client.execute(address,contractAddr(),{buy:{token_id:tokenId()}},fee(300000),'LEADR buy 2x Quest4',[{denom:'usaf',amount:'2000'}]);
+    state.buyTx=res.transactionHash;state.buyer=address;saveState();
+    setStep('buy','done','Buy exact 2000 — buyer '+address);
+    log('BOUGHT token',tokenId(),'buyer',address,'previous_owner',owner,'paid','2000 usaf','tx',state.buyTx);
+  }catch(e){setStep('buy','error','Buy — '+e.message);throw e;}
+  const q=await queryVerify('Query verify setelah buy');
+  if(q.ownerOf.owner!==address)throw new Error('Query owner setelah buy bukan buyer: '+q.ownerOf.owner);
+  if(String(q.all.info.extension.last_price)!=='2000')throw new Error('Query last_price setelah buy bukan 2000: '+q.all.info.extension.last_price);
+  log('BUY SELESAI — sekarang klik Check my wallet di Dyma Quest 4.');
+});
+
+loadState();
 </script></body></html>
