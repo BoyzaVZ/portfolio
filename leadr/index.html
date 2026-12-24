@@ -232,7 +232,7 @@ $('startQuest3').onclick=()=>runGuarded(async()=>{
       const meta=metadata(),uri=tokenUri(meta);
       const msg={mint:{token_id:tokenId(),owner:address,token_uri:uri,extension:{...meta,owner_of:address,last_price:'1000'},price:'1000'}};
       setStep('mint','running','Mint token '+tokenId()+' — approve di Keplr');
-      const res=await client.execute(address,contractAddr(),msg,fee(900000),'LEADR mint Quest3');
+      const res=await client.execute(address,contractAddr(),msg,fee(1400000),'LEADR mint Quest3');
       state.mintTx=res.transactionHash;saveState();
       setStep('mint','done','Mint token '+tokenId()+' — tx '+state.mintTx);
       log('MINTED token',tokenId(),'owner',address,'last_price','1000','tx',state.mintTx);
@@ -255,7 +255,7 @@ $('updateQuest4').onclick=()=>runGuarded(async()=>{
     const meta=metadata('Gold Circlet of Leadership'),uri=tokenUri(meta);
     const ext={...meta,owner_of:before.all.info.extension.owner_of,last_price:before.all.info.extension.last_price};
     const msg={update_metadata:{token_id:tokenId(),token_uri:uri,clear_token_uri:false,extension:ext}};
-    const res=await client.execute(address,contractAddr(),msg,fee(900000),'LEADR update metadata Quest4');
+    const res=await client.execute(address,contractAddr(),msg,fee(1400000),'LEADR update metadata Quest4');
     state.updateTx=res.transactionHash;saveState();
     setStep('update','done','Update Metadata — accessory Gold Circlet of Leadership');
     log('METADATA UPDATED tx',state.updateTx);
